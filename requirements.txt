@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Result — {{ student.student_name }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --saffron: #FF9933;
+      --green:   #138808;
+      --navy:    #000080;
+      --bg:      #f4f6fb;
+      --card:    #ffffff;
+      --shadow:  0 4px 24px rgba(0,0,128,.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); }
+
+    header {
+      background: var(--navy); color: #fff;
+      display: flex; align-items: center; gap: 18px;
+      padding: 14px 40px;
+      border-bottom: 4px solid var(--saffron);
+    }
+    .emblem { width: 56px; }
+    .header-text h1 { font-size: 1.15rem; font-weight: 600; }
+    .header-text p  { font-size: .78rem; opacity: .8; }
+    .stripe {
+      height: 6px;
+      background: linear-gradient(to right, var(--saffron) 33.33%, #fff 33.33%, #fff 66.66%, var(--green) 66.66%);
+    }
+
+    .container { max-width: 720px; margin: 36px auto; padding: 0 20px 40px; }
+
+    .result-card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border-top: 5px solid var(--navy);
+      overflow: hidden;
+    }
+
+    /* Status Banner */
+    .status-banner {
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .status-banner.pass { background: #eafaf1; }
+    .status-banner.fail { background: #fdf2f2; }
+    .status-text { font-size: 1.3rem; font-weight: 700; }
+    .status-text.pass { color: var(--green); }
+    .status-text.fail { color: #e74c3c; }
+    .percentage-badge {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .grade-badge {
+      background: var(--navy); color: #fff;
+      padding: 6px 18px; border-radius: 20px;
+      font-weight: 700; font-size: 1rem; margin-left: 12px;
+    }
+
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 20px 32px;
+      border-bottom: 1px solid #eee;
+    }
+    .info-item { padding: 8px 0; }
+    .info-label { font-size: .75rem; color: #888; text-transform: uppercase; letter-spacing: .5px; }
+    .info-value { font-size: .97rem; font-weight: 600; color: #222; margin-top: 2px; }
+
+    /* Marks Table */
+    .marks-section { padding: 20px 32px 28px; }
+    .marks-section h3 {
+      font-size: .9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+      margin-bottom: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr { background: var(--navy); color: #fff; }
+    thead th { padding: 10px 14px; text-align: left; font-size: .85rem; }
+    tbody tr { border-bottom: 1px solid #f0f0f0; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td { padding: 11px 14px; font-size: .9rem; }
+    .marks-num { font-weight: 700; }
+    .bar-cell { width: 140px; }
+    .bar-bg { background: #eee; border-radius: 4px; height: 8px; overflow: hidden; }
+    .bar-fill { height: 8px; border-radius: 4px; transition: width .4s; }
+
+    .actions {
+      text-align: center;
+      padding: 16px 32px 28px;
+      border-top: 1px solid #eee;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .9rem;
+      cursor: pointer;
+      text-decoration: none;
+      margin: 0 6px;
+    }
+    .btn-primary { background: var(--navy); color: #fff; border: 2px solid var(--navy); }
+    .btn-outline { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
+    .btn:hover { opacity: .88; }
+  </style>
+</head>
+<body>
+
+<header>
+  <img class="emblem" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/120px-Emblem_of_India.svg.png" alt="Emblem"/>
+  <div class="header-text">
+    <h1>National Examination Result Portal</h1>
+    <p>Ministry of Education, Government of India</p>
+  </div>
+</header>
+<div class="stripe"></div>
+
+<div class="container">
+  <div class="result-card">
+
+    <!-- Status Banner -->
+    {% set is_pass = student.result_status == 'PASS' %}
+    <div class="status-banner {{ 'pass' if is_pass else 'fail' }}">
+      <div>
+        <div class="status-text {{ 'pass' if is_pass else 'fail' }}">
+          {{ '✅ RESULT: PASS' if is_pass else '❌ RESULT: FAIL' }}
+        </div>
+        <div style="color:#555; font-size:.9rem; margin-top:4px;">{{ student.exam_name }} — {{ student.exam_year }}</div>
+      </div>
+      <div style="display:flex; align-items:center;">
+        <span class="percentage-badge">{{ student.percentage }}%</span>
+        <span class="grade-badge">{{ student.grade }}</span>
+      </div>
+    </div>
+
+    <!-- Student Info -->
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-label">Student Name</div>
+        <div class="info-value">{{ student.student_name }}</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Roll Number</div>
+        <div class="info-value">{{ student.roll_number }}</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Total Marks</div>
+        <div class="info-value">{{ student.total_marks }} / 500</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Percentage</div>
+        <div class="info-value">{{ student.percentage }}%</div>
+      </div>
+    </div>
+
+    <!-- Marks Table -->
+    <div class="marks-section">
+      <h3>Subject-wise Marks (out of 100)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th class="bar-cell">Performance</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in range(1, 6) %}
+          {% set name  = student['subject' ~ i ~ '_name'] %}
+          {% set marks = student['subject' ~ i ~ '_marks'] %}
+          {% set color = '#138808' if marks >= 75 else ('#FF9933' if marks >= 50 else '#e74c3c') %}
+          <tr>
+            <td>{{ name }}</td>
+            <td class="marks-num">{{ marks }}</td>
+            <td class="bar-cell">
+              <div class="bar-bg">
+                <div class="bar-fill" style="width:{{ marks }}%; background:{{ color }};"></div>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <a href="javascript:window.print()" class="btn btn-primary">🖨️ Print Result</a>
+      <a href="/" class="btn btn-outline">← Check Another</a>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

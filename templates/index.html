@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exam Result Portal — Government of India</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --saffron: #FF9933;
+      --green:   #138808;
+      --navy:    #000080;
+      --white:   #FFFFFF;
+      --bg:      #f4f6fb;
+      --card:    #ffffff;
+      --shadow:  0 4px 24px rgba(0,0,128,.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ─────────────────────────────────── */
+    header {
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 40px;
+      border-bottom: 4px solid var(--saffron);
+    }
+    .emblem { width: 56px; filter: brightness(1.1); }
+    .header-text h1 { font-size: 1.15rem; font-weight: 600; letter-spacing: .5px; }
+    .header-text p  { font-size: .78rem; opacity: .8; }
+
+    /* ── TRICOLOR STRIPE ─────────────────────────── */
+    .stripe {
+      height: 6px;
+      background: linear-gradient(to right, var(--saffron) 33.33%, var(--white) 33.33%, var(--white) 66.66%, var(--green) 66.66%);
+    }
+
+    /* ── MAIN ────────────────────────────────────── */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 44px 48px;
+      max-width: 520px;
+      width: 100%;
+      border-top: 4px solid var(--navy);
+    }
+    .card-icon {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .card h2 {
+      text-align: center;
+      color: var(--navy);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .card p.sub {
+      text-align: center;
+      color: #666;
+      font-size: .88rem;
+      margin-bottom: 28px;
+    }
+    label {
+      display: block;
+      font-size: .85rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid #d0d5e8;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      transition: border .2s;
+      letter-spacing: 1px;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+    .hint { font-size: .78rem; color: #888; margin-top: 6px; }
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: .5px;
+      transition: background .2s, transform .1s;
+    }
+    button[type="submit"]:hover { background: #0000aa; transform: translateY(-1px); }
+    .error-box {
+      background: #fff0f0;
+      border: 1.5px solid #e74c3c;
+      color: #c0392b;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: .9rem;
+      margin-bottom: 20px;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: .78rem;
+      color: #aaa;
+      border-top: 1px solid #e5e5e5;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img class="emblem" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/120px-Emblem_of_India.svg.png" alt="Emblem"/>
+  <div class="header-text">
+    <h1>National Examination Result Portal</h1>
+    <p>Ministry of Education, Government of India</p>
+  </div>
+</header>
+<div class="stripe"></div>
+
+<main>
+  <div class="card">
+    <div class="card-icon">📋</div>
+    <h2>Check Your Result</h2>
+    <p class="sub">Class XII Board Examination 2025</p>
+
+    {% if error %}
+    <div class="error-box">⚠️ {{ error }}</div>
+    {% endif %}
+
+    <form action="/result" method="POST">
+      <label for="roll_number">Roll Number</label>
+      <input type="text" id="roll_number" name="roll_number"
+             placeholder="e.g. CBSE2025001" required autocomplete="off"/>
+      <p class="hint">Try: CBSE2025001, CBSE2025002 ... CBSE2025006</p>
+      <button type="submit">🔍 Get Result</button>
+    </form>
+  </div>
+</main>
+
+<footer>
+  &copy; 2025 National Informatics Centre &nbsp;|&nbsp; Powered by Scalable AWS Cloud Architecture
+</footer>
+
+</body>
+</html>
